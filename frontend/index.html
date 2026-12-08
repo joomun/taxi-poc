@@ -8,34 +8,43 @@
 <meta property="og:title" content="Syena Winds Company Ltd · Mauritius">
 <meta property="og:description" content="Fixed-price airport transfers and island tours. Book on WhatsApp.">
 <meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
   /* hero */
-  .hero{position:relative;background:#BFE9F7;color:var(--ink);padding:3.5rem 0 14rem;overflow:hidden}
-  .hero-art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-  .hero .wrap{position:relative;z-index:1}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
-  .hero .kicker{font-weight:700;color:var(--lagoon-dark);margin-bottom:.8rem}
-  .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;max-width:13ch}
-  .hero .lede{color:#2C4750;font-size:1.18rem;max-width:50ch;margin-top:1.1rem}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
-  .hero .btn-line{background:rgba(255,255,255,.7)}
-  .facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.8rem 0 0;padding:0;list-style:none;font-weight:700}
-  .facts li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--reef);margin-right:.5rem;transform:translateY(-2px)}
-  /* the "ticket": live price board */
-  .board{background:#fff;color:var(--ink);border-radius:18px;padding:1.4rem 1.4rem 1.6rem;box-shadow:0 24px 50px -18px rgba(8,60,70,.45)}
+  .hero{position:relative;color:#fff;min-height:min(86vh,760px);display:flex;align-items:center;padding:5rem 0 6rem;overflow:hidden;background:#0D3B44}
+  .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 60%}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,32,38,.82) 0%,rgba(8,32,38,.55) 48%,rgba(8,32,38,.1) 100%)}
+  .hero .wrap{position:relative;z-index:1;width:100%}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+  .hero .kicker{font-weight:700;color:var(--sun);margin-bottom:.9rem;letter-spacing:.01em}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.8rem);font-weight:800;max-width:13ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+  .hero .lede{color:#E3EEF0;font-size:1.2rem;max-width:48ch;margin-top:1.2rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:2rem}
+  .hero .btn-line{color:#fff;border-color:rgba(255,255,255,.85)}
+  .hero .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+  .trust{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:2.2rem;padding:0;list-style:none;color:#E3EEF0;font-weight:600;font-size:.98rem}
+  .trust li::before{content:"✓";color:var(--sun);font-weight:800;margin-right:.45rem}
+  .board{background:rgba(255,255,255,.96);color:var(--ink);border-radius:18px;padding:1.5rem 1.5rem 1.6rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);backdrop-filter:blur(6px)}
   .board h2{font-size:1rem;font-family:var(--body);font-weight:700;color:var(--muted);margin-bottom:.6rem}
-  .board-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+  .board-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px dashed var(--line)}
   .board-row:last-child{border-bottom:0}
   .board-row b{font:800 1.15rem/1 var(--display);white-space:nowrap}
   .board-row small{display:block;color:var(--muted)}
-  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:2.5rem 0 6rem}}
+  .board .btn{width:100%;margin-top:1rem}
+  .photo-credit{position:absolute;right:.8rem;bottom:.6rem;z-index:1;font-size:.75rem;color:rgba(255,255,255,.75)}
+  .photo-credit a{color:inherit}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero{padding:3rem 0 4rem;min-height:0}
+    .hero::after{background:linear-gradient(180deg,rgba(8,32,38,.78) 0%,rgba(8,32,38,.6) 60%,rgba(8,32,38,.75) 100%)}
+  }
 
   /* why us */
-  .why{padding:3.5rem 0 1rem}
+  .why{padding:4rem 0 1rem}
   .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
   .why-item svg{width:44px;height:44px;margin-bottom:.7rem}
   .why-item h3{font-size:1.15rem;margin-bottom:.35rem}
@@ -49,6 +58,11 @@
   .section-head p{max-width:55ch;margin-top:.5rem}
 
   /* transfers */
+  .tr-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;margin-bottom:2rem}
+  .tr-photo{border-radius:18px;overflow:hidden;aspect-ratio:16/10;position:relative;background:#cfe7e6}
+  .tr-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .tr-photo .photo-credit{font-size:.72rem}
+  @media (max-width:860px){.tr-intro{grid-template-columns:1fr}}
   .controls{display:flex;flex-wrap:wrap;gap:.6rem}
   .seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
   .seg button{font:700 .92rem/1 var(--body);border:0;background:#fff;color:var(--ink);padding:.6rem .85rem;cursor:pointer}
@@ -74,7 +88,8 @@
   /* tours */
   .tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
   .tour{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:0 1.4rem 1.4rem;display:flex;flex-direction:column;overflow:hidden}
-  .tour-pic{margin:0 -1.4rem 1.1rem;height:190px;background:#BFE9F7;position:relative}
+  .tour-pic{margin:0 -1.4rem 1.1rem;height:210px;background:#BFE9F7;position:relative}
+  .tour-pic .credit{position:absolute;right:.6rem;bottom:.5rem;font-size:.7rem;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)}
   .tour-pic svg,.tour-pic img{width:100%;height:100%;display:block;object-fit:cover}
   .tour-pic .dur{position:absolute;left:1rem;bottom:.8rem;background:rgba(255,255,255,.92);border-radius:999px;padding:.25rem .7rem;font-weight:700;font-size:.88rem}
   .tour .kind{font-weight:700;font-size:.9rem;color:var(--lagoon-dark)}
@@ -92,6 +107,16 @@
   .package p{font-size:.95rem;margin-top:.5rem}
   .tour .btn{margin-top:auto}
   .tour .spacer{flex:1;min-height:1rem}
+
+  /* how it works */
+  .how{padding:4rem 0 3rem;border-top:1px solid var(--line)}
+  .how h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;margin-bottom:1.6rem}
+  .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;counter-reset:s}
+  .steps li{counter-increment:s;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:1.3rem 1.3rem 1.4rem}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lagoon);color:#fff;font:800 1.1rem/1 var(--display);margin-bottom:.8rem}
+  .steps b{display:block;font-family:var(--display);font-size:1.15rem;margin-bottom:.3rem}
+  .steps span{color:var(--muted)}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
   /* booking */
   .book{background:#E7F2F1}
@@ -144,36 +169,29 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
-    <svg class="hero-art" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-      <defs>
-        <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FDDF2"/><stop offset=".7" stop-color="#E6F6F8"/><stop offset="1" stop-color="#FFEBC9"/></linearGradient>
-        <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3CC7C4"/><stop offset=".5" stop-color="#14A3AD"/><stop offset="1" stop-color="#0B7E8C"/></linearGradient>
-      </defs>
-      <rect width="1440" height="640" fill="url(#hsky)"/>
-      <circle cx="1210" cy="150" r="70" fill="#FFF3D1" opacity=".6"/><circle cx="1210" cy="150" r="48" fill="#FFD36B"/>
-      <path d="M930 470 C 1000 455 1040 420 1090 330 L 1135 262 L 1175 280 C 1210 330 1240 410 1300 440 C 1350 462 1400 468 1440 470 Z" fill="#3E6B66"/>
-      <path d="M1135 262 L1175 280 C 1190 310 1200 340 1215 370 L 1160 340 Z" fill="#4F837C"/>
-      <rect y="465" width="1440" height="175" fill="url(#hsea)"/>
-      <path d="M0 482 C 240 476 480 486 720 480 S 1200 476 1440 482" stroke="#E9FBFB" stroke-width="4" stroke-dasharray="18 14" fill="none" opacity=".8"/>
-      <g opacity=".55" stroke="#E9FBFB" stroke-width="3" stroke-linecap="round"><path d="M120 540 h70"/><path d="M380 580 h50"/><path d="M640 530 h90"/><path d="M900 590 h60"/><path d="M1180 545 h80"/></g>
-      <g transform="translate(1010 470)"><path d="M0 -6 L0 -70 L-34 -6 Z" fill="#fff"/><path d="M4 -60 L4 -6 L30 -6 Z" fill="#F7F1E3"/><path d="M-40 -2 h80 l-8 9 h-64 z" fill="#fff"/></g>
-      <path d="M0 610 C 360 590 1080 600 1440 612 V640 H0 Z" fill="#F7FAFA"/>
-    </svg>
+    <img class="hero-photo" src="https://images.unsplash.com/photo-1513415431848-a433b3de449f?auto=format&fit=crop&w=2000&q=70" alt="" fetchpriority="high">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Airport transfers · Island tours · Mauritius</p>
+        <p class="kicker">Airport transfers and island tours in Mauritius</p>
         <h1 id="hero-title">Discover Mauritius with a local driver.</h1>
         <p class="lede">Fixed prices per car for up to 4 people, with pickup at your hotel. Beaches, waterfalls, dolphins and the Seven Coloured Earth, at your own pace.</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="#book">Get a price and book</a>
-          <a class="btn btn-line js-call" href="#"><svg aria-hidden="true"><use href="#phone"/></svg><span data-text="business.phone">+230 5257 8477</span></a>
+          <a class="btn btn-line" href="#tours">See the tours</a>
         </div>
+        <ul class="trust">
+          <li>Fixed price per car</li>
+          <li>Hotel and airport pickup</li>
+          <li>Book on WhatsApp</li>
+        </ul>
       </div>
       <div class="board" aria-live="polite">
-        <h2>Popular prices today</h2>
+        <h2>Popular prices</h2>
         <div id="board"></div>
+        <a class="btn btn-main js-call" href="#"><svg aria-hidden="true"><use href="#phone"/></svg><span data-text="business.phone">+230 5257 8477</span></a>
       </div>
     </div>
+    <p class="photo-credit">Le Morne Brabant · Photo: <a href="https://unsplash.com/photos/dcovteh2ti4" target="_blank" rel="noopener">Xavier Coiffic / Unsplash</a></p>
   </section>
 
   <section class="why" aria-label="Why travel with us">
@@ -203,17 +221,21 @@
 
   <section id="transfers" aria-labelledby="tr-title">
     <div class="wrap">
-      <div class="section-head">
+      <div class="tr-intro">
         <div>
-          <h2 id="tr-title">Airport transfers</h2>
-          <p class="muted">Price per car from Sir Seewoosagur Ramgoolam Airport, for up to 4 people with luggage. The driver waits with a name sign at arrivals.</p>
-        </div>
+          <h2 id="tr-title" style="font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:800">Airport transfers</h2>
+          <p class="muted" style="margin:.6rem 0 1.4rem;max-width:52ch">Price per car from Sir Seewoosagur Ramgoolam Airport, for up to 4 people with luggage. Your driver meets you at arrivals with a name sign and takes you straight to your hotel.</p>
         <div class="controls">
           <div class="seg" role="group" aria-label="Trip type">
             <button type="button" data-trip="oneWay" aria-pressed="true">One way</button>
             <button type="button" data-trip="return" aria-pressed="false">Return</button>
           </div>
           <div class="seg" role="group" aria-label="Region" id="regions"></div>
+        </div>
+        </div>
+        <div class="tr-photo">
+          <img src="https://images.unsplash.com/photo-1588949853176-28f0a99eb357?auto=format&fit=crop&w=1000&q=70" alt="Palm-lined coastal road at sunset" loading="lazy">
+          <p class="photo-credit">Photo: <a href="https://unsplash.com/photos/H899yvbPSUQ" target="_blank" rel="noopener">Jeremy Ducray / Unsplash</a></p>
         </div>
       </div>
       <table class="tariff">
@@ -233,6 +255,17 @@
         </div>
       </div>
       <div class="tours" id="tour-list"></div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How booking works</h2>
+      <ol class="steps">
+        <li><b>Choose your trip</b><span>Pick a transfer or tour below and see the price straight away.</span></li>
+        <li><b>Send it on WhatsApp</b><span>Your booking details go to Adish in one message. No account needed.</span></li>
+        <li><b>Get confirmed</b><span>Adish confirms the time and price, then picks you up on the day.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -330,7 +363,7 @@
       <p>In Mauritian rupees, per car for up to 4 people.</p>
       <p class="muted" id="updated" style="color:#9FB4B8"></p>
     </div>
-    <p class="credit">Website by <a href="https://www.noorwebstudio.africa" target="_blank" rel="noopener">Noor Web Studio</a></p>
+    <p class="credit">Website by <a href="https://www.noorwebstudio.africa" target="_blank" rel="noopener">Noor Web Studio</a> · Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>, used under the Unsplash License</p>
   </div>
 </footer>
 

@@ -80,10 +80,27 @@ Admin requests send `Authorization: Bearer <token>`. Login is limited to 5 faile
 
 If the backend is down, the public site still works using `frontend/data/catalog.json`. Saving prices needs the backend.
 
+## Photos
+
+Tour, hero and transfer photos are from [Unsplash](https://unsplash.com) and free to use under the [Unsplash License](https://unsplash.com/license) (commercial use allowed, no permission needed). They load directly from Unsplash, and photographers are credited on the site.
+
+| Where | Photo | Photographer |
+|---|---|---|
+| Hero | Le Morne Brabant ([dcovteh2ti4](https://unsplash.com/photos/dcovteh2ti4)) | Xavier Coiffic |
+| Transfers | Palm-lined road ([H899yvbPSUQ](https://unsplash.com/photos/H899yvbPSUQ)) | Jeremy Ducray |
+| North Tour | Cap Malheureux church ([h2DBBDaFBbg](https://unsplash.com/photos/h2DBBDaFBbg)) | Stephan van de Schootbrugge |
+| South Tour | Seven Coloured Earth ([veIHi-fXbig](https://unsplash.com/photos/veIHi-fXbig)) | Frank Eiffert |
+| Port Louis | Champ de Mars ([R1Dfnqiajqo](https://unsplash.com/photos/R1Dfnqiajqo)) | Oosman Exptal. |
+| Île aux Cerfs | Boat in the lagoon ([k_1ert7DFUY](https://unsplash.com/photos/k_1ert7DFUY)) | Miguel Alcântara |
+| Dolphin Trip | Dolphins, Flic en Flac ([wAgVenPLKfM](https://unsplash.com/photos/wAgVenPLKfM)) | Jeremy Wermeille |
+| Catamaran | Catamaran ([D2TkKhuy6qQ](https://unsplash.com/photos/D2TkKhuy6qQ)) | Hongbin |
+
+Tour photos can be changed in the admin page. If a photo fails to load, the tour shows its illustration instead.
+
 ## Next steps
 
 - [ ] Confirm the real transfer prices and extras with Adish
-- [ ] Get real photos from Adish (car, driver, tours) and set them per tour in the admin page
+- [ ] Add Adish's own photos (car, driver, happy customers) next to the Unsplash ones
 - [ ] Choose the domain and add a logo
 - [ ] Confirm the "Why travel with us" points (bilingual team, hotel pickup everywhere)
 - [ ] French version of the site

@@ -110,6 +110,7 @@
           <div class="field"><label>Photo (optional)</label>${input(`tours.${i}.image`, t.image || "", { attrs: 'placeholder="images/north-tour.jpg or https://..."' })}
             <p class="hint">A photo replaces the illustration. Put the file in the images folder, or paste an https:// link.</p>
           </div>
+          <div class="field"><label>Photo credit (optional)</label>${input(`tours.${i}.imageCredit`, t.imageCredit || "", { attrs: 'placeholder="e.g. Name / Unsplash"' })}</div>
         </div>
         <div class="cols">
           <div class="field"><label>Price per car (Rs)</label>${input(`tours.${i}.pricePerCar`, t.pricePerCar, { type: "number" })}</div>

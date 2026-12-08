@@ -51,7 +51,7 @@
   function renderBoard() {
     const picks = [
       ...catalog.transfers.slice().sort((a, b) => b.oneWay - a.oneWay).slice(0, 2).map(t => ({ name: `Airport → ${t.to}`, sub: "One way, per car", price: t.oneWay })),
-      ...catalog.tours.slice(0, 2).map(t => ({ name: t.name, sub: `${t.durationHours} hours, per car`, price: t.pricePerCar }))
+      ...catalog.tours.slice(0, 1).map(t => ({ name: t.name, sub: `${t.durationHours} hours, per car`, price: t.pricePerCar }))
     ];
     $("#board").innerHTML = picks.map(p => `<div class="board-row"><span>${esc(p.name)}<small>${esc(p.sub)}</small></span><b>${money(p.price)}</b></div>`).join("");
   }
@@ -77,8 +77,9 @@
     $("#tour-list").innerHTML = catalog.tours.map(t => `
       <article class="tour">
         <div class="tour-pic">
-          ${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}" loading="lazy">` : (window.tourScene ? window.tourScene(t.theme, t.name) : "")}
+          ${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}" data-theme="${esc(t.theme || "")}" loading="lazy">` : (window.tourScene ? window.tourScene(t.theme, t.name) : "")}
           <span class="dur">${t.durationHours} hours</span>
+          ${t.image && t.imageCredit ? `<span class="credit">Photo: ${esc(t.imageCredit)}</span>` : ""}
         </div>
         <span class="kind">${esc(t.kind || "Tour")}</span>
         <h3>${esc(t.name)}</h3>
@@ -215,6 +216,15 @@
     const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
     $("#f-date").min = today.toISOString().slice(0, 10);
   }
+
+  // if a tour photo fails to load, show its illustration instead
+  document.addEventListener("error", ev => {
+    const img = ev.target;
+    const pic = img.tagName === "IMG" && img.closest(".tour-pic");
+    if (!pic || !window.tourScene) return;
+    pic.querySelector(".credit")?.remove();
+    img.outerHTML = window.tourScene(img.dataset.theme, img.alt);
+  }, true);
 
   load().then(data => {
     catalog = data;

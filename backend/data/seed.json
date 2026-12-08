@@ -148,7 +148,8 @@
       "extraHourPrice": 800,
       "active": true,
       "theme": "north",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1686740297492-7ab8937a2548?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Stephan van de Schootbrugge / Unsplash",
       "stops": [
         "Port Louis Market – Place d'Armes",
         "Caudan Waterfront – Blue Penny Museum",
@@ -171,7 +172,8 @@
       "extraHourPrice": 800,
       "active": true,
       "theme": "south",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1756715402282-ae3c4715d728?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Frank Eiffert / Unsplash",
       "stops": [
         "Phoenix Glass Gallery (closed Sundays & public holidays)",
         "Trou aux Cerfs Volcano",
@@ -195,7 +197,8 @@
       "extraHourPrice": 975,
       "active": true,
       "theme": "city",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1747381886200-4790b83031a2?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Oosman Exptal. / Unsplash",
       "stops": [
         "Reine de la Paix",
         "Citadelle – Champ de Mars, the oldest horse racetrack in the southern hemisphere",
@@ -217,7 +220,8 @@
       "extraHourPrice": 800,
       "active": true,
       "theme": "island",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1647773090755-ac2a836a1d63?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Miguel Alcântara / Unsplash",
       "stops": [],
       "package": {
         "pricePerPax": 2000,
@@ -240,7 +244,8 @@
       "extraHourPrice": 800,
       "active": true,
       "theme": "dolphin",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1533809774881-3c3e21b3961f?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Jeremy Wermeille / Unsplash",
       "stops": [],
       "package": {
         "pricePerPax": 2000,
@@ -264,7 +269,8 @@
       "extraHourPrice": 800,
       "active": true,
       "theme": "catamaran",
-      "image": "",
+      "image": "https://images.unsplash.com/photo-1678376789557-db5dc3992327?auto=format&fit=crop&w=1000&q=70",
+      "imageCredit": "Hongbin / Unsplash",
       "stops": [],
       "package": {
         "pricePerPax": 2000,

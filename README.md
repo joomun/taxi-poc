@@ -72,7 +72,7 @@ Admin requests send `Authorization: Bearer <token>`. Login is limited to 5 faile
 
 ### Frontend (Vercel)
 
-1. Import this repo in Vercel and set **Root Directory** to `frontend`. No build command is needed.
+1. Import this repo in Vercel. The root `vercel.json` publishes only the `frontend/` folder, so no settings are needed (setting **Root Directory** to `frontend` works too).
 2. In `frontend/config.js`, set `API_BASE` to the backend address, e.g. `https://api.example.com`, then push.
 3. Add the Vercel URL to `ALLOWED_ORIGINS` on the backend and restart it.
 

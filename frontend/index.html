@@ -14,23 +14,34 @@
 <link rel="stylesheet" href="styles.css">
 <style>
   /* hero */
-  .hero{background:var(--ink);color:#fff;padding:3.5rem 0 0;overflow:hidden}
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:end}
-  .hero h1{font-size:clamp(2.3rem,5.6vw,4.2rem);font-weight:800;max-width:15ch}
-  .hero .lede{color:#C9D9DB;font-size:1.15rem;max-width:52ch;margin-top:1.1rem}
+  .hero{position:relative;background:#BFE9F7;color:var(--ink);padding:3.5rem 0 14rem;overflow:hidden}
+  .hero-art{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .hero .wrap{position:relative;z-index:1}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+  .hero .kicker{font-weight:700;color:var(--lagoon-dark);margin-bottom:.8rem}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.6rem);font-weight:800;max-width:13ch}
+  .hero .lede{color:#2C4750;font-size:1.18rem;max-width:50ch;margin-top:1.1rem}
   .hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
-  .hero .btn-line{color:#fff}
-  .hero .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
-  .facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:2rem 0 3rem;padding:0;list-style:none;color:#C9D9DB;font-weight:600}
-  .facts li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:.5rem;transform:translateY(-2px)}
+  .hero .btn-line{background:rgba(255,255,255,.7)}
+  .facts{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1.8rem 0 0;padding:0;list-style:none;font-weight:700}
+  .facts li::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--reef);margin-right:.5rem;transform:translateY(-2px)}
   /* the "ticket": live price board */
-  .board{background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;padding:1.4rem 1.4rem 1.6rem;box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+  .board{background:#fff;color:var(--ink);border-radius:18px;padding:1.4rem 1.4rem 1.6rem;box-shadow:0 24px 50px -18px rgba(8,60,70,.45)}
   .board h2{font-size:1rem;font-family:var(--body);font-weight:700;color:var(--muted);margin-bottom:.6rem}
   .board-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
   .board-row:last-child{border-bottom:0}
   .board-row b{font:800 1.15rem/1 var(--display);white-space:nowrap}
   .board-row small{display:block;color:var(--muted)}
-  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.board{border-radius:16px;margin-bottom:2rem}}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding:2.5rem 0 6rem}}
+
+  /* why us */
+  .why{padding:3.5rem 0 1rem}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .why-item svg{width:44px;height:44px;margin-bottom:.7rem}
+  .why-item h3{font-size:1.15rem;margin-bottom:.35rem}
+  .why-item p{color:var(--muted);font-size:.98rem}
+  @media (max-width:860px){.why-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.why-grid{grid-template-columns:1fr}}
 
   section{padding:4.5rem 0}
   .section-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2rem}
@@ -62,7 +73,10 @@
 
   /* tours */
   .tours{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem}
-  .tour{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:1.4rem;display:flex;flex-direction:column}
+  .tour{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:0 1.4rem 1.4rem;display:flex;flex-direction:column;overflow:hidden}
+  .tour-pic{margin:0 -1.4rem 1.1rem;height:190px;background:#BFE9F7;position:relative}
+  .tour-pic svg,.tour-pic img{width:100%;height:100%;display:block;object-fit:cover}
+  .tour-pic .dur{position:absolute;left:1rem;bottom:.8rem;background:rgba(255,255,255,.92);border-radius:999px;padding:.25rem .7rem;font-weight:700;font-size:.88rem}
   .tour .kind{font-weight:700;font-size:.9rem;color:var(--lagoon-dark)}
   .tour h3{font-size:1.4rem;margin:.3rem 0 .9rem}
   .tour-price{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
@@ -130,23 +144,59 @@
 
 <main>
   <section class="hero" aria-labelledby="hero-title">
+    <svg class="hero-art" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FDDF2"/><stop offset=".7" stop-color="#E6F6F8"/><stop offset="1" stop-color="#FFEBC9"/></linearGradient>
+        <linearGradient id="hsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3CC7C4"/><stop offset=".5" stop-color="#14A3AD"/><stop offset="1" stop-color="#0B7E8C"/></linearGradient>
+      </defs>
+      <rect width="1440" height="640" fill="url(#hsky)"/>
+      <circle cx="1210" cy="150" r="70" fill="#FFF3D1" opacity=".6"/><circle cx="1210" cy="150" r="48" fill="#FFD36B"/>
+      <path d="M930 470 C 1000 455 1040 420 1090 330 L 1135 262 L 1175 280 C 1210 330 1240 410 1300 440 C 1350 462 1400 468 1440 470 Z" fill="#3E6B66"/>
+      <path d="M1135 262 L1175 280 C 1190 310 1200 340 1215 370 L 1160 340 Z" fill="#4F837C"/>
+      <rect y="465" width="1440" height="175" fill="url(#hsea)"/>
+      <path d="M0 482 C 240 476 480 486 720 480 S 1200 476 1440 482" stroke="#E9FBFB" stroke-width="4" stroke-dasharray="18 14" fill="none" opacity=".8"/>
+      <g opacity=".55" stroke="#E9FBFB" stroke-width="3" stroke-linecap="round"><path d="M120 540 h70"/><path d="M380 580 h50"/><path d="M640 530 h90"/><path d="M900 590 h60"/><path d="M1180 545 h80"/></g>
+      <g transform="translate(1010 470)"><path d="M0 -6 L0 -70 L-34 -6 Z" fill="#fff"/><path d="M4 -60 L4 -6 L30 -6 Z" fill="#F7F1E3"/><path d="M-40 -2 h80 l-8 9 h-64 z" fill="#fff"/></g>
+      <path d="M0 610 C 360 590 1080 600 1440 612 V640 H0 Z" fill="#F7FAFA"/>
+    </svg>
     <div class="wrap hero-grid">
       <div>
-        <h1 id="hero-title">Airport transfers and island tours, with a local driver.</h1>
-        <p class="lede">Fixed prices per car, for up to 4 people. From the airport to your hotel, and from Port Louis to Chamarel, Île aux Cerfs and the dolphins of Tamarin Bay.</p>
+        <p class="kicker">Airport transfers · Island tours · Mauritius</p>
+        <h1 id="hero-title">Discover Mauritius with a local driver.</h1>
+        <p class="lede">Fixed prices per car for up to 4 people, with pickup at your hotel. Beaches, waterfalls, dolphins and the Seven Coloured Earth, at your own pace.</p>
         <div class="hero-cta">
           <a class="btn btn-main" href="#book">Get a price and book</a>
           <a class="btn btn-line js-call" href="#"><svg aria-hidden="true"><use href="#phone"/></svg><span data-text="business.phone">+230 5257 8477</span></a>
         </div>
-        <ul class="facts">
-          <li>Fixed price per car</li>
-          <li>English and French speaking</li>
-          <li>Hotel pickup anywhere on the island</li>
-        </ul>
       </div>
       <div class="board" aria-live="polite">
         <h2>Popular prices today</h2>
         <div id="board"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why" aria-label="Why travel with us">
+    <div class="wrap why-grid">
+      <div class="why-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#E2F4F3"/><path d="M13 29l2.5-7.5A3 3 0 0118.3 19.5h11.4a3 3 0 012.8 2L35 29v5h-3v-2H16v2h-3z" fill="#0A7C77"/><circle cx="18" cy="29" r="1.8" fill="#fff"/><circle cx="30" cy="29" r="1.8" fill="#fff"/></svg>
+        <h3>One price per car</h3>
+        <p>Prices are per car, not per person. You know the cost before you go, with no meter.</p>
+      </div>
+      <div class="why-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFF1D6"/><path d="M24 12a8 8 0 00-8 8c0 6 8 15 8 15s8-9 8-15a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z" fill="#E1563F"/></svg>
+        <h3>Pickup at your hotel</h3>
+        <p>From your hotel, villa or the airport, anywhere on the island.</p>
+      </div>
+      <div class="why-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#E2F4F3"/><circle cx="24" cy="24" r="11" fill="none" stroke="#0A7C77" stroke-width="3"/><path d="M24 17v7l5 3" stroke="#0A7C77" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+        <h3>Your day, your pace</h3>
+        <p>Stay longer at the beach or add a stop. Extra hours are easy to add.</p>
+      </div>
+      <div class="why-item">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFF1D6"/><path d="M13 16h16a3 3 0 013 3v8a3 3 0 01-3 3h-8l-6 5v-5h-2a3 3 0 01-3-3v-8a3 3 0 013-3z" fill="#F2B23B"/><path d="M33 21h2a3 3 0 013 3v7a3 3 0 01-3 3h-1v4l-5-4h-5" fill="none" stroke="#E1563F" stroke-width="2.5" stroke-linejoin="round"/></svg>
+        <h3>English and French</h3>
+        <p>A local team who knows the island and is happy to share it.</p>
       </div>
     </div>
   </section>
@@ -178,8 +228,8 @@
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2 id="tours-title">Island tours</h2>
-          <p class="muted">Car and driver for the day, price per car for up to 4 people. Entry fees to museums and parks are paid on the day. Need more time? Add extra hours.</p>
+          <h2 id="tours-title">Tours around the island</h2>
+          <p class="muted">A car and driver for the day, priced per car for up to 4 people. Entry fees to museums and parks are paid on the day. Want more time? Add extra hours.</p>
         </div>
       </div>
       <div class="tours" id="tour-list"></div>
@@ -287,6 +337,7 @@
 <a class="float-wa js-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a>
 
 <script src="config.js"></script>
+<script src="scenes.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

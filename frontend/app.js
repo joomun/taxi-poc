@@ -76,7 +76,11 @@
   function renderTours() {
     $("#tour-list").innerHTML = catalog.tours.map(t => `
       <article class="tour">
-        <span class="kind">${esc(t.kind || "Tour")} · ${t.durationHours} hours</span>
+        <div class="tour-pic">
+          ${t.image ? `<img src="${esc(t.image)}" alt="${esc(t.name)}" loading="lazy">` : (window.tourScene ? window.tourScene(t.theme, t.name) : "")}
+          <span class="dur">${t.durationHours} hours</span>
+        </div>
+        <span class="kind">${esc(t.kind || "Tour")}</span>
         <h3>${esc(t.name)}</h3>
         <div class="tour-price"><b>${money(t.pricePerCar)}</b><span class="muted">per car, up to ${t.maxPax} people</span></div>
         <p class="tour-meta">Extra hour: ${money(t.extraHourPrice)}</p>

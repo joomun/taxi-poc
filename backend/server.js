@@ -101,6 +101,8 @@ function validateCatalog(c) {
     if (!isPrice(t.durationHours)) errors.push(`${n}: duration must be a number.`);
     if (!isCount(t.maxPax)) errors.push(`${n}: max passengers must be a whole number above 0.`);
     if (typeof t.active !== "boolean") errors.push(`${n}: active must be true or false.`);
+    if (!isOptText(t.theme, 30)) errors.push(`${n}: theme is too long.`);
+    if (!isOptText(t.image, 500) || (t.image && !/^(https:\/\/|images\/)[^\s"'<>]+$/i.test(t.image))) errors.push(`${n}: photo must be an https:// link or a file in images/ (e.g. images/north-tour.jpg).`);
     if (!Array.isArray(t.stops) || !t.stops.every(s => isText(s, 300))) errors.push(`${n}: stops must be a list of text.`);
     if (t.package) {
       if (!isPrice(t.package.pricePerPax)) errors.push(`${n}: package price per person must be a number.`);

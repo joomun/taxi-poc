@@ -5,6 +5,7 @@
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const REGIONS = ["North", "West", "South", "East", "Centre"];
+  const THEMES = [["beach", "Beach"], ["north", "North coast church"], ["south", "Seven Coloured Earth"], ["city", "Port Louis"], ["island", "Island and speedboat"], ["dolphin", "Dolphins"], ["catamaran", "Catamaran"]];
 
   let token = null;
   let data = null;
@@ -100,6 +101,15 @@
         <div class="cols-2">
           <div class="field"><label>Name</label>${input(`tours.${i}.name`, t.name)}</div>
           <div class="field"><label>Type</label>${input(`tours.${i}.kind`, t.kind || "", { attrs: 'placeholder="Sightseeing, Full day..."' })}</div>
+        </div>
+        <div class="cols-2">
+          <div class="field"><label>Picture</label>
+            <select data-path="tours.${i}.theme">${THEMES.map(([v, l]) => `<option value="${v}" ${v === (t.theme || "beach") ? "selected" : ""}>${l}</option>`).join("")}</select>
+            <p class="hint">Illustration shown when there is no photo.</p>
+          </div>
+          <div class="field"><label>Photo (optional)</label>${input(`tours.${i}.image`, t.image || "", { attrs: 'placeholder="images/north-tour.jpg or https://..."' })}
+            <p class="hint">A photo replaces the illustration. Put the file in the images folder, or paste an https:// link.</p>
+          </div>
         </div>
         <div class="cols">
           <div class="field"><label>Price per car (Rs)</label>${input(`tours.${i}.pricePerCar`, t.pricePerCar, { type: "number" })}</div>
@@ -206,7 +216,7 @@
     document.querySelector(`[data-path="extras.${data.extras.length - 1}.name"]`).focus();
   });
   $("#add-tour").addEventListener("click", () => {
-    data.tours.push({ id: slug("tour"), name: "New tour", kind: "Sightseeing", durationHours: 8, pricePerCar: 0, maxPax: 4, extraHourPrice: 0, active: false, stops: [], package: null });
+    data.tours.push({ id: slug("tour"), name: "New tour", kind: "Sightseeing", durationHours: 8, pricePerCar: 0, maxPax: 4, extraHourPrice: 0, active: false, theme: "beach", image: "", stops: [], package: null });
     renderTours(); setDirty(true);
     document.querySelector(`[data-path="tours.${data.tours.length - 1}.name"]`).select();
   });

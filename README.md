@@ -16,6 +16,8 @@ frontend/              Static site, deployed on Vercel
   app.js               Loads prices, renders transfers and tours, builds the WhatsApp booking message
   admin.html, admin.js Price editor
   styles.css           Shared styles
+  scenes.js            Illustrations for each tour, shown until real photos are added
+  images/              Tour photos (see images/README.txt)
   config.js            API address (API_BASE)
   data/catalog.json    Fallback prices, used if the API can't be reached
   vercel.json          Clean URLs (/admin instead of /admin.html)
@@ -81,7 +83,9 @@ If the backend is down, the public site still works using `frontend/data/catalog
 ## Next steps
 
 - [ ] Confirm the real transfer prices and extras with Adish
-- [ ] Choose the domain, and add a logo and photos
+- [ ] Get real photos from Adish (car, driver, tours) and set them per tour in the admin page
+- [ ] Choose the domain and add a logo
+- [ ] Confirm the "Why travel with us" points (bilingual team, hotel pickup everywhere)
 - [ ] French version of the site
 - [ ] Hotel partner logins to book for guests, and a bookings dashboard
 - [ ] Booking confirmations by email

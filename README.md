@@ -1,6 +1,6 @@
-# Adish Transport & Tours
+# Syena Winds Company Ltd
 
-Website and price manager for **Adish Transport & Tours**: airport transfers and island tours in Mauritius.
+Website and price manager for **Syena Winds Company Ltd**: airport transfers and island tours in Mauritius. Transport & Tour Coordinator: Adish.
 
 - **Public site:** airport transfer prices, island tours, and a booking form that sends the request to Adish on WhatsApp with an estimated price.
 - **Admin page** (`/admin`): log in with a password to edit transfer prices, tours, day packages, extras and contact details. Changes go live as soon as you save.
@@ -81,13 +81,13 @@ If the backend is down, the public site still works using `frontend/data/catalog
 ## Next steps
 
 - [ ] Confirm the real transfer prices and extras with Adish
-- [ ] Choose the business name and domain, and add a logo and photos
+- [ ] Choose the domain, and add a logo and photos
 - [ ] French version of the site
 - [ ] Hotel partner logins to book for guests, and a bookings dashboard
 - [ ] Booking confirmations by email
 
 ## Contact
 
-Client: Adish, Transport & Tour Coordinator · +230 5257 8477 · adish.seebaruth@gmail.com
+Client: Syena Winds Company Ltd · Adish, Transport & Tour Coordinator · +230 5257 8477 · adish.seebaruth@gmail.com
 
 Built by [Noor Web Studio](https://www.noorwebstudio.africa) · Noor Joomun · +230 5756 8744

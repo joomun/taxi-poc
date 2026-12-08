@@ -1,4 +1,4 @@
-// Adish Transport & Tours – catalog API
+// Syena Winds Company Ltd – catalog API
 // Zero dependencies: needs only Node.js 18+.
 //
 //   ADMIN_PASSWORD=change-me node server.js

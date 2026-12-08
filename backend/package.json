@@ -2,7 +2,7 @@
   "name": "adish-tours-api",
   "version": "0.1.0",
   "private": true,
-  "description": "Catalog API for Adish Transport & Tours: tours, transfer tariff and admin price editing",
+  "description": "Catalog API for Syena Winds Company Ltd: tours, transfer tariff and admin price editing",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

@@ -1,0 +1,161 @@
+{
+  "business": {
+    "name": "Adish Transport & Tours",
+    "tagline": "Airport transfers and island tours across Mauritius",
+    "contactName": "Adish",
+    "role": "Transport & Tour Coordinator",
+    "phone": "+230 5257 8477",
+    "whatsapp": "23052578477",
+    "email": "adish.seebaruth@gmail.com",
+    "currency": "Rs"
+  },
+  "transfers": [
+    { "id": "tr-grand-baie",     "from": "SSR Airport", "to": "Grand Baie",            "region": "North", "oneWay": 2200, "return": 4200, "durationMin": 75, "maxPax": 4 },
+    { "id": "tr-pereybere",      "from": "SSR Airport", "to": "Pereybère",             "region": "North", "oneWay": 2300, "return": 4400, "durationMin": 80, "maxPax": 4 },
+    { "id": "tr-trou-aux-biches","from": "SSR Airport", "to": "Trou aux Biches",       "region": "North", "oneWay": 2100, "return": 4000, "durationMin": 70, "maxPax": 4 },
+    { "id": "tr-port-louis",     "from": "SSR Airport", "to": "Port Louis",            "region": "West",  "oneWay": 1700, "return": 3200, "durationMin": 50, "maxPax": 4 },
+    { "id": "tr-flic-en-flac",   "from": "SSR Airport", "to": "Flic en Flac",          "region": "West",  "oneWay": 1900, "return": 3600, "durationMin": 50, "maxPax": 4 },
+    { "id": "tr-tamarin",        "from": "SSR Airport", "to": "Tamarin / Black River", "region": "West",  "oneWay": 1900, "return": 3600, "durationMin": 55, "maxPax": 4 },
+    { "id": "tr-le-morne",       "from": "SSR Airport", "to": "Le Morne",              "region": "South", "oneWay": 2000, "return": 3800, "durationMin": 60, "maxPax": 4 },
+    { "id": "tr-belle-mare",     "from": "SSR Airport", "to": "Belle Mare",            "region": "East",  "oneWay": 1800, "return": 3400, "durationMin": 45, "maxPax": 4 },
+    { "id": "tr-trou-deau-douce","from": "SSR Airport", "to": "Trou d'Eau Douce",      "region": "East",  "oneWay": 1700, "return": 3200, "durationMin": 45, "maxPax": 4 },
+    { "id": "tr-blue-bay",       "from": "SSR Airport", "to": "Blue Bay / Mahébourg",  "region": "South", "oneWay": 900,  "return": 1600, "durationMin": 15, "maxPax": 4 }
+  ],
+  "extras": [
+    { "id": "ex-child-seat",  "name": "Child or baby seat",                 "price": 300,  "unit": "per seat" },
+    { "id": "ex-night",       "name": "Night pickup (22:00–06:00)",         "price": 400,  "unit": "per trip" },
+    { "id": "ex-waiting",     "name": "Waiting time after the first 30 min", "price": 250,  "unit": "per 30 min" },
+    { "id": "ex-van",         "name": "Van for 5–7 people",                 "price": 1000, "unit": "on top of car price" }
+  ],
+  "tours": [
+    {
+      "id": "north-tour",
+      "name": "North Tour",
+      "kind": "Sightseeing",
+      "durationHours": 8,
+      "pricePerCar": 5990,
+      "maxPax": 4,
+      "extraHourPrice": 800,
+      "active": true,
+      "stops": [
+        "Port Louis Market – Place d'Armes",
+        "Caudan Waterfront – Blue Penny Museum",
+        "Aapravasi Ghat World Heritage Site – Mauritius Postal Museum",
+        "Pamplemousses Botanical Garden (entry fee payable)",
+        "L'Aventure du Sucre – Beau Plan Sugar Estate Museum (entry fee payable)",
+        "Grand Baie Fair Market",
+        "Grand Baie Beach",
+        "Cap Malheureux (red roof church)"
+      ],
+      "package": null
+    },
+    {
+      "id": "south-tour",
+      "name": "South Tour",
+      "kind": "Sightseeing",
+      "durationHours": 8,
+      "pricePerCar": 5990,
+      "maxPax": 4,
+      "extraHourPrice": 800,
+      "active": true,
+      "stops": [
+        "Phoenix Glass Gallery (closed Sundays & public holidays)",
+        "Trou aux Cerfs Volcano",
+        "Bois Chéri Tea Factory Museum, tea tasting",
+        "Ganga Talao – Grand Bassin",
+        "Alexandra Falls",
+        "Black River Gorges",
+        "Rhumerie de Chamarel (entry fee payable, closed Sundays & public holidays)",
+        "Chamarel Waterfalls & Seven Coloured Earth (entry fee payable)",
+        "Public beach – Tamarin"
+      ],
+      "package": null
+    },
+    {
+      "id": "port-louis-tour",
+      "name": "Port Louis City Tour",
+      "kind": "Sightseeing",
+      "durationHours": 4,
+      "pricePerCar": 4990,
+      "maxPax": 4,
+      "extraHourPrice": 975,
+      "active": true,
+      "stops": [
+        "Reine de la Paix",
+        "Citadelle – Champ de Mars, the oldest horse racetrack in the southern hemisphere",
+        "National History Museum",
+        "Place d'Armes – Government House",
+        "Port Louis Market",
+        "Aapravasi Ghat World Heritage Site – Mauritius Postal Museum",
+        "Caudan Waterfront – Blue Penny Museum"
+      ],
+      "package": null
+    },
+    {
+      "id": "ile-aux-cerfs",
+      "name": "Île aux Cerfs Island",
+      "kind": "Full day",
+      "durationHours": 8,
+      "pricePerCar": 5990,
+      "maxPax": 4,
+      "extraHourPrice": 800,
+      "active": true,
+      "stops": [],
+      "package": {
+        "pricePerPax": 2000,
+        "includes": [
+          "09:15 speed boat transfer to and from Île aux Cerfs",
+          "Speed boat ride to the GRSE waterfall",
+          "BBQ lunch and drinks (fish, chicken, salad, soft and alcoholic drinks)"
+        ],
+        "bring": "Sun cream, towel, swimsuit, spare clothes",
+        "notIncluded": "Island activities: parasailing, banana ride, tube ride, undersea walk, ski, snorkelling, scuba and more"
+      }
+    },
+    {
+      "id": "dolphin-trip",
+      "name": "Dolphin Trip – Black River or Tamarin Bay",
+      "kind": "Full day",
+      "durationHours": 8,
+      "pricePerCar": 5990,
+      "maxPax": 4,
+      "extraHourPrice": 800,
+      "active": true,
+      "stops": [],
+      "package": {
+        "pricePerPax": 2000,
+        "includes": [
+          "08:00 speed boat from Flic en Flac to the bay, swimming with spinner and bottlenose dolphins",
+          "Snorkelling outside the La Preneuse reef, sailing towards the Le Morne lagoon",
+          "Visit to Crystal Rock",
+          "Visit and BBQ lunch with drinks on Île aux Bénitiers"
+        ],
+        "bring": "Sun cream, towel, swimsuit, spare clothes",
+        "notIncluded": ""
+      }
+    },
+    {
+      "id": "catamaran-north",
+      "name": "Catamaran Cruise to the Northern Islands",
+      "kind": "Full day",
+      "durationHours": 8,
+      "pricePerCar": 5990,
+      "maxPax": 4,
+      "extraHourPrice": 800,
+      "active": true,
+      "stops": [],
+      "package": {
+        "pricePerPax": 2000,
+        "includes": [
+          "08:30 boarding at Grand Baie, about 1h30 sailing past Coin de Mire and Flat Island",
+          "Snorkelling and beach time at Îlot Gabriel",
+          "Open bar and live sega music on board",
+          "BBQ lunch buffet on Îlot Gabriel or on board"
+        ],
+        "bring": "Sun cream, towel, swimsuit, spare clothes",
+        "notIncluded": ""
+      }
+    }
+  ],
+  "updatedAt": "2026-12-08T00:00:00.000Z"
+}

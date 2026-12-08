@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Prices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{padding-bottom:6rem}
+  .login{max-width:400px;margin:4rem auto;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:2rem}
+  .login h1{font-size:1.6rem;margin-bottom:.4rem}
+  .login p{margin-bottom:1.4rem}
+  .msg{border-radius:10px;padding:.8rem 1rem;margin:1rem 0;font-weight:600}
+  .msg.err{background:#FDECE8;color:#8A2414}
+  .msg.ok{background:#E2F1F0;color:var(--lagoon-dark)}
+  .msg.warn{background:#FFF6E3;color:#6B4B05}
+  .msg ul{margin:.4rem 0 0;padding-left:1.2rem;font-weight:400}
+
+  .tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:2rem 0 1.5rem;border-bottom:1.5px solid var(--line)}
+  .tabs button{font:700 1rem/1 var(--body);background:none;border:0;padding:.8rem 1rem;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+  .tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--lagoon)}
+  .panel h2{font-size:1.5rem;margin-bottom:.3rem}
+  .panel > p{margin-bottom:1.2rem}
+
+  .grid-table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+  .grid-table th{font-size:.82rem;color:var(--muted);text-align:left;padding:.6rem .5rem;background:#EEF4F4;font-weight:700}
+  .grid-table td{padding:.4rem .5rem;border-top:1px solid var(--line);vertical-align:middle}
+  .grid-table input,.grid-table select{padding:.5rem .55rem}
+  .grid-table .num{width:110px}
+  .grid-table .tiny{width:80px}
+  .table-scroll{overflow-x:auto}
+  .add-row{margin-top:.8rem}
+
+  .tour-ed{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+  .tour-ed.off{opacity:.65}
+  .tour-ed header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+  .tour-ed header h3{font-size:1.2rem}
+  .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:0 1rem}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+  .pkg{background:#FFF6E3;border-radius:10px;padding:1rem;margin-top:.5rem}
+  .switch{display:flex;align-items:center;gap:.5rem;font-weight:700;cursor:pointer;margin:0}
+  .switch input{width:auto}
+  @media (max-width:760px){.cols{grid-template-columns:1fr 1fr}.cols-2{grid-template-columns:1fr}}
+
+  .savebar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;z-index:30}
+  .savebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem}
+  .savebar .state{font-weight:600;color:#C9D9DB}
+  .savebar .state.dirty{color:var(--sun)}
+  .savebar .actions{display:flex;gap:.6rem;flex-wrap:wrap}
+  .savebar .btn-line{color:#fff}
+  .savebar .btn-line:hover{background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">A</span><span id="brand">Admin</span></a>
+    <a class="btn btn-line btn-small" href="./" target="_blank" rel="noopener" style="color:#fff">View site</a>
+  </div>
+</header>
+
+<!-- login -->
+<div class="wrap" id="login-view" hidden>
+  <form class="login" id="login-form">
+    <h1>Edit prices</h1>
+    <p class="muted">Log in to change transfer prices, tours and extras.</p>
+    <div class="field">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+    </div>
+    <div id="login-msg"></div>
+    <button class="btn btn-main" type="submit" style="width:100%">Log in</button>
+  </form>
+</div>
+
+<!-- editor -->
+<main class="wrap" id="editor-view" hidden>
+  <div id="top-msg"></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="transfers">Airport transfers</button>
+    <button role="tab" aria-selected="false" data-tab="tours">Tours</button>
+    <button role="tab" aria-selected="false" data-tab="extras">Extras</button>
+    <button role="tab" aria-selected="false" data-tab="business">Contact details</button>
+  </div>
+
+  <section class="panel" data-panel="transfers">
+    <h2>Airport transfers</h2>
+    <p class="muted">Prices per car. Changes go live on the website as soon as you save.</p>
+    <div class="table-scroll">
+      <table class="grid-table">
+        <thead><tr><th>From</th><th>To</th><th>Region</th><th>One way (Rs)</th><th>Return (Rs)</th><th>Minutes</th><th>Max people</th><th><span class="sr-only">Delete</span></th></tr></thead>
+        <tbody id="transfers-body"></tbody>
+      </table>
+    </div>
+    <button class="btn btn-line btn-small add-row" type="button" id="add-transfer">Add a transfer</button>
+  </section>
+
+  <section class="panel" data-panel="tours" hidden>
+    <h2>Tours</h2>
+    <p class="muted">Turn a tour off to hide it from the website without deleting it.</p>
+    <div id="tours-body"></div>
+    <button class="btn btn-line btn-small add-row" type="button" id="add-tour">Add a tour</button>
+  </section>
+
+  <section class="panel" data-panel="extras" hidden>
+    <h2>Extras</h2>
+    <p class="muted">Shown under the transfer prices. The van price is added automatically when a booking has more people than the car takes.</p>
+    <div class="table-scroll">
+      <table class="grid-table">
+        <thead><tr><th>Name</th><th>Price (Rs)</th><th>Unit</th><th><span class="sr-only">Delete</span></th></tr></thead>
+        <tbody id="extras-body"></tbody>
+      </table>
+    </div>
+    <button class="btn btn-line btn-small add-row" type="button" id="add-extra">Add an extra</button>
+  </section>
+
+  <section class="panel" data-panel="business" hidden>
+    <h2>Contact details</h2>
+    <p class="muted">Used across the website and in WhatsApp booking messages.</p>
+    <div id="business-body" class="cols-2"></div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar" hidden>
+  <div class="wrap">
+    <span class="state" id="save-state">All changes saved</span>
+    <div class="actions">
+      <button class="btn btn-line btn-small" type="button" id="download">Download backup</button>
+      <button class="btn btn-line btn-small" type="button" id="logout">Log out</button>
+      <button class="btn btn-main" type="button" id="save" disabled>Save changes</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
